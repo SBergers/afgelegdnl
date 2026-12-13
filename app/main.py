@@ -1059,7 +1059,7 @@ def order_message(request: Request, oid: int, csrf: str = Form(""), note: str = 
     u = require_user(request)
     check_csrf(u, csrf)
     o = order_for(u, oid)
-    note = clean(note, 1000)
+    note = clean(note, 4000)
     if note:
         if rate_limited("msg:" + str(u["id"]), 30, 3600):
             raise HTTPException(status_code=429, detail=_("Even rustig aan, probeer het straks opnieuw."))
@@ -1246,7 +1246,7 @@ async def admin_update(request: Request, oid: int, csrf: str = Form(""), status:
     o = order_for(u, oid)
     form = await request.form()
     previews = [f for f in form.getlist("preview") if hasattr(f, "filename") and f.filename][:10]
-    note, tracking, price, pay_link = clean(note, 2000), clean(tracking, 200), clean(price, 40), clean(pay_link, 300)
+    note, tracking, price, pay_link = clean(note, 4000), clean(tracking, 200), clean(price, 40), clean(pay_link, 300)
     if o["status"] == CANCELLED and status in ("", CANCELLED):
         status = CANCELLED  # geannuleerd blijft geannuleerd; heropenen gaat via de knop
     elif status and status not in [k for k, _ in flow_for(o)]:

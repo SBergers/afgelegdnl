@@ -14,7 +14,7 @@
 <label>Betaallink (Tikkie)<input type="url" name="pay_link" value="{{ o.pay_link or '' }}" maxlength="300" placeholder="https://tikkie.me/pay/…"></label>
 <label>Track &amp; trace<input type="text" name="tracking" value="{{ o.tracking or '' }}" maxlength="200" placeholder="code of link"></label>
 </div>
-<label>Bericht aan klant (optioneel) <button type="button" class="linkbtn" id="fillVoorstel" style="min-height:0;text-transform:none;letter-spacing:0;font-family:inherit;font-size:13px;align-self:flex-start">standaardtekst voorstel invullen</button><textarea name="note" id="adminNote" maxlength="2000" data-lang="{{ o['lang'] or 'nl' }}" placeholder="Bijvoorbeeld: hierbij het voorstel. De Geile Strecke met jouw ritkaartje, €45 + €5 verzending."></textarea></label>
+<label>Bericht aan klant (optioneel) <button type="button" class="linkbtn" id="fillVoorstel" style="min-height:0;text-transform:none;letter-spacing:0;font-family:inherit;font-size:13px;align-self:flex-start">standaardtekst voorstel invullen</button><textarea name="note" id="adminNote" maxlength="4000" data-lang="{{ o['lang'] or 'nl' }}" placeholder="Bijvoorbeeld: hierbij het voorstel. De Geile Strecke met jouw ritkaartje, €45 + €5 verzending."></textarea></label>
 {% set pv = files|selectattr('kind', 'equalto', 'preview')|list %}
 {% if pv %}<div><p class="small" style="margin:0 0 8px"><strong>Voorbeelden</strong> <span class="muted">· {% if step < 1 %}nog niet zichtbaar voor de klant; dat worden ze bij status Voorstel{% else %}zichtbaar voor de klant{% endif %}</span></p>
 <div class="thumbs">{% for f in pv %}<label class="thumb"><a href="/bestand/{{ f.id }}" target="_blank"><img src="/bestand/{{ f.id }}" alt="{{ f.original }}"></a><span class="chk small"><input type="checkbox" name="drop_preview" value="{{ f.id }}"> verwijderen</span></label>{% endfor %}</div></div>{% endif %}
@@ -49,7 +49,7 @@
 {% set admin_view = true %}{% include "_timeline.html" %}
 <form method="post" action="/bestelling/{{ o.id }}/bericht" class="stack" style="margin-top:18px">
 <input type="hidden" name="csrf" value="{{ user.csrf }}">
-<label>Reageren als afgelegd.nl<textarea name="note" maxlength="1000" required placeholder="De klant krijgt dit bericht ook per mail."></textarea></label>
+<label>Reageren als afgelegd.nl<textarea name="note" maxlength="4000" required placeholder="De klant krijgt dit bericht ook per mail."></textarea></label>
 <button class="btn btn-acc" type="submit">Versturen</button>
 </form>
 </div>

@@ -46,7 +46,7 @@
 {% if o.status not in ('afgerond', CANCELLED) %}
 <form method="post" action="/bestelling/{{ o.id }}/bericht" class="stack" style="margin-top:18px">
 <input type="hidden" name="csrf" value="{{ user.csrf }}">
-<label>{{ _('Bericht sturen') }}<textarea name="note" maxlength="1000" required></textarea></label>
+<label>{{ _('Bericht sturen') }}<textarea name="note" maxlength="4000" required></textarea></label>
 <button class="btn" type="submit">{{ _('Versturen') }}</button>
 </form>
 {% endif %}
